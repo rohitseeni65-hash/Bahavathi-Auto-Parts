@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | Sri Bahavathi Auto Parts</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .cart-page {
+            padding: 120px 20px 80px 20px;
+            min-height: 70vh;
+        }
+
+        .cart-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--border-subtle);
+            padding: 40px;
+        }
+
+        .cart-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 15px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .cart-item-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            object-fit: cover;
+            background: #000;
+        }
+
+        .cart-item-details h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-details p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .cart-item-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .payment-section {
+            margin-top: 40px;
+            text-align: right;
+        }
+
+        .btn-payment {
+            background: var(--border); /* Teal/Success color */
+            color: #000;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .btn-payment:hover {
+            background: #14b8a6;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(45, 212, 191, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .cart-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            .cart-item-actions {
+                align-self: flex-end;
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .remove-btn {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--accent);
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .remove-btn:hover {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .cart-item {
+            transition: opacity 0.3s ease, margin 0.3s ease, padding 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fa-solid fa-truck-fast"></i>
+                <span>Sri Bahavathi Auto Parts</span>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#products">Spare Parts</a>
+                <a href="index.html#about">About Us</a>
+                <a href="index.html#contact">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="cart.html" class="cart-btn" style="text-decoration: none;">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-count">2</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Section -->
+    <section class="cart-page">
+        <div class="cart-container">
+            <h2 class="cart-title"><i class="fa-solid fa-bag-shopping"></i> Order Details</h2>
+            
+            <div class="cart-items">
+                <!-- Item 1 -->
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <img src="assets/brakes.png" alt="Brake Pads" class="cart-item-img">
+                        <div class="cart-item-details">
+                            <h4>Titanium Ceramic Brake Pads</h4>
+                            <p>Qty: 1 | Braking System</p>
+                        </div>
+                    </div>
+                    <div class="cart-item-actions">
+                        <div class="cart-item-price">₹12,000</div>
+                        <button class="remove-btn"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <img src="assets/piston.png" alt="Engine Piston" class="cart-item-img">
+                        <div class="cart-item-details">
+                            <h4>High-Compression Engine Piston</h4>
+                            <p>Qty: 1 | Engine Components</p>
+                        </div>
+                    </div>
+                    <div class="cart-item-actions">
+                        <div class="cart-item-price">₹24,500</div>
+                        <button class="remove-btn"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <img src="assets/filter.png" alt="Oil Filter" class="cart-item-img">
+                        <div class="cart-item-details">
+                            <h4>MaxFlow Industrial Oil Filter</h4>
+                            <p>Qty: 1 | Maintenance</p>
+                        </div>
+                    </div>
+                    <div class="cart-item-actions">
+                        <div class="cart-item-price">₹2,800</div>
+                        <button class="remove-btn"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <img src="assets/headlight.png" alt="LED Headlight" class="cart-item-img">
+                        <div class="cart-item-details">
+                            <h4>Heavy-Duty LED Headlight</h4>
+                            <p>Qty: 1 | Electrical System</p>
+                        </div>
+                    </div>
+                    <div class="cart-item-actions">
+                        <div class="cart-item-price">₹18,500</div>
+                        <button class="remove-btn"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <img src="assets/clutch.png" alt="Clutch Plate" class="cart-item-img">
+                        <div class="cart-item-details">
+                            <h4>Premium Truck Clutch Plate</h4>
+                            <p>Qty: 1 | Transmission</p>
+                        </div>
+                    </div>
+                    <div class="cart-item-actions">
+                        <div class="cart-item-price">₹22,000</div>
+                        <button class="remove-btn"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cart-total">
+                <span>Total Amount:</span>
+                <span id="cart-total-price">₹79,800</span>
+            </div>
+
+            <div class="payment-section">
+                <p style="color: var(--text-muted); margin-bottom: 15px; font-size: 0.9rem;">Secure checkout with 256-bit encryption.</p>
+                <button class="btn-payment" onclick="alert('Redirecting to secure payment gateway...')">
+                    <i class="fa-solid fa-lock"></i> Make Payment
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col brand-col">
+                <div class="logo">
+                    <i class="fa-solid fa-truck-fast"></i>
+                    <span>Sri Bahavathi Auto Parts</span>
+                </div>
+                <p>Your trusted partner for commercial vehicle spare parts. Supplying fleets nationwide with high-quality components since 1998.</p>
+            </div>
+            
+            <div class="footer-col contact-col">
+                <h4>Contact Us</h4>
+                <div class="contact-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Mudhalaipatti Bypass,<br>Near Namakkal - 63002</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>7200405859, 9842602081</span>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 Sri Bahavathi Auto Parts. All rights reserved.</p>
+                <div class="payment-methods">
+                    <i class="fa-brands fa-cc-visa"></i>
+                    <i class="fa-brands fa-cc-mastercard"></i>
+                    <i class="fa-brands fa-cc-paypal"></i>
+                    <i class="fa-brands fa-cc-amex"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const removeBtns = document.querySelectorAll('.remove-btn');
+            const totalEl = document.getElementById('cart-total-price');
+
+            removeBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const cartItem = this.closest('.cart-item');
+                    const priceText = cartItem.querySelector('.cart-item-price').textContent;
+                    
+                    // Extract numerical value from string (e.g. "₹12,000" -> 12000)
+                    const itemPrice = parseInt(priceText.replace(/[^0-9]/g, ''), 10);
+                    
+                    // Get current total
+                    let currentTotal = parseInt(totalEl.textContent.replace(/[^0-9]/g, ''), 10);
+                    
+                    // Subtract item price from total
+                    currentTotal -= itemPrice;
+                    if (currentTotal < 0) currentTotal = 0;
+                    
+                    // Format and update total in UI
+                    totalEl.textContent = '₹' + currentTotal.toLocaleString('en-IN');
+                    
+                    // Animate and remove the item
+                    cartItem.style.opacity = '0';
+                    setTimeout(() => {
+                        cartItem.remove();
+                    }, 300);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
